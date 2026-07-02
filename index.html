@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BeschastSite — Временные ссылки</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #0b0e1a, #1a1f2f);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .glass {
+      max-width: 700px;
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 48px;
+      padding: 40px 32px;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(255,255,255,0.03);
+      transition: 0.3s;
+    }
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #f0e9ff, #b7a6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+    .sub {
+      color: #9aa2bf;
+      font-size: 1rem;
+      margin-bottom: 28px;
+      border-left: 3px solid #6d5cff;
+      padding-left: 16px;
+    }
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .platform-btn {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 60px;
+      padding: 12px 6px;
+      color: #c8cee6;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .platform-btn.active {
+      background: rgba(109, 92, 255, 0.25);
+      border-color: #6d5cff;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(109, 92, 255, 0.2);
+    }
+    .platform-btn:hover { background: rgba(255,255,255,0.08); transform: scale(1.02); }
+    .input-area {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 24px 0 20px;
+    }
+    .input-area input {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 60px;
+      padding: 16px 22px;
+      font-size: 1rem;
+      color: #f0f4ff;
+      outline: none;
+      transition: 0.2s;
+    }
+    .input-area input::placeholder { color: #5d6585; }
+    .input-area input:focus { border-color: #6d5cff; box-shadow: 0 0 0 3px rgba(109,92,255,0.15); }
+    .action-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      flex: 1;
+      background: #6d5cff;
+      border: none;
+      border-radius: 60px;
+      padding: 16px 20px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 24px rgba(109,92,255,0.25);
+      letter-spacing: 0.3px;
+      min-width: 140px;
+    }
+    .btn-primary:hover { background: #7b6cff; transform: scale(1.02); }
+    .btn-primary:disabled { opacity: 0.4; pointer-events: none; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 60px;
+      padding: 16px 20px;
+      font-weight: 600;
+      color: #b7c0dd;
+      cursor: pointer;
+      transition: 0.2s;
+      flex: 0.5;
+      min-width: 100px;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.04); border-color: #6d5cff; color: #fff; }
+    .link-box {
+      margin-top: 24px;
+      padding: 18px 20px;
+      background: rgba(0,0,0,0.25);
+      border-radius: 30px;
+      border-left: 4px solid #6d5cff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      word-break: break-all;
+    }
+    .link-box a {
+      color: #b7c2ff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      flex: 1;
+    }
+    .link-box a:hover { text-decoration: underline; }
+    .copy-btn {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 40px;
+      padding: 8px 18px;
+      color: #d3dbfa;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: rgba(109,92,255,0.2); border-color: #6d5cff; }
+    .timer {
+      margin-top: 18px;
+      color: #7c85aa;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .timer span { color: #b7c2ff; font-weight: 600; }
+    .status { color: #9aa2bf; font-size: 0.9rem; margin-top: 6px; }
+    .footer { margin-top: 32px; color: #444b66; font-size: 0.75rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.03); padding-top: 20px; }
+    @media (max-width: 480px) { .glass { padding: 28px 18px; } h1 { font-size: 2rem; } }
+  </style>
+</head>
+<body>
+<div class="glass">
+  <h1>⏳ BeschastSite</h1>
+  <div class="sub">Временная ссылка · 30 минут · самоуничтожение</div>
+
+  <div class="platform-grid" id="platformGrid">
+    <button class="platform-btn" data-platform="tiktok">🎵 TikTok</button>
+    <button class="platform-btn active" data-platform="whatsapp">💬 WhatsApp</button>
+    <button class="platform-btn" data-platform="telegram">✈️ Telegram</button>
+    <button class="platform-btn" data-platform="viber">📞 Viber</button>
+  </div>
+
+  <div class="input-area">
+    <input type="text" id="linkInput" placeholder="Вставьте ссылку на эфир или профиль..." />
+    <div class="action-row">
+      <button class="btn-primary" id="createBtn">✨ Создать ссылку</button>
+      <button class="btn-outline" id="clearBtn">Очистить</button>
+    </div>
+  </div>
+
+  <div id="resultArea">
+    <div class="status" id="statusMsg">Выберите платформу и вставьте ссылку</div>
+  </div>
+
+  <div class="footer">BeschastSite · ссылки живут 30 минут · никакого злоупотребления</div>
+</div>
+
+<script>
+  (function() {
+    // ---- состояние ----
+    let currentPlatform = 'whatsapp';
+    let currentLink = '';
+    let timerInterval = null;
+    let expiryTime = null; // timestamp (ms)
+
+    // DOM
+    const platformBtns = document.querySelectorAll('.platform-btn');
+    const linkInput = document.getElementById('linkInput');
+    const createBtn = document.getElementById('createBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    // ---- вспомогательные функции ----
+    function formatTime(ms) {
+      if (ms <= 0) return '0:00';
+      const totalSec = Math.floor(ms / 1000);
+      const min = Math.floor(totalSec / 60);
+      const sec = totalSec % 60;
+      return `${min}:${sec.toString().padStart(2, '0')}`;
+    }
+
+    function getPlatformPrefix(platform) {
+      const map = {
+        'tiktok': 'tt',
+        'whatsapp': 'wa',
+        'telegram': 'tg',
+        'viber': 'vb'
+      };
+      return map[platform] || 'link';
+    }
+
+    // генерация короткого ID (6 символов)
+    function generateShortId() {
+      const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+      let id = '';
+      for (let i = 0; i < 6; i++) {
+        id += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return id;
+    }
+
+    // сохраняем ссылку в localStorage с временем жизни 30 мин
+    function saveLink(platform, originalUrl) {
+      const id = generateShortId();
+      const prefix = getPlatformPrefix(platform);
+      const shortLink = `https://beschast.site/${prefix}/${id}`; // красиво, но для демо используем фейк
+
+      const now = Date.now();
+      const ttl = 30 * 60 * 1000; // 30 минут
+      const expiresAt = now + ttl;
+
+      const entry = {
+        platform,
+        originalUrl,
+        shortLink,
+        createdAt: now,
+        expiresAt
+      };
+
+      // сохраняем в localStorage (ключ — shortLink)
+      try {
+        localStorage.setItem(`beschast_${id}`, JSON.stringify(entry));
+      } catch (e) { /* ignore */ }
+
+      return { id, shortLink, expiresAt };
+    }
+
+    // получить ссылку по ID (для проверки существования)
+    function getLinkData(id) {
+      try {
+        const raw = localStorage.getItem(`beschast_${id}`);
+        if (!raw) return null;
+        const data = JSON.parse(raw);
+        if (Date.now() > data.expiresAt) {
+          localStorage.removeItem(`beschast_${id}`);
+          return null;
+        }
+        return data;
+      } catch (e) { return null; }
+    }
+
+    // отобразить результат
+    function displayResult(shortLink, expiresAt, originalUrl) {
+      const now = Date.now();
+      const remaining = Math.max(0, expiresAt - now);
+
+      const linkHtml = `
+        <div class="link-box">
+          <a href="${originalUrl}" target="_blank">${shortLink}</a>
+          <button class="copy-btn" data-copy="${shortLink}">📋 Копировать</button>
+        </div>
+        <div class="timer">
+          ⏱️ Ссылка активна: <span id="timerDisplay">${formatTime(remaining)}</span>
+          <span style="color:#5d6585;font-size:0.8rem;">(до ${new Date(expiresAt).toLocaleTimeString()})</span>
+        </div>
+      `;
+      statusMsg.innerHTML = linkHtml;
+
+      // копирование
+      const copyBtn = document.querySelector('[data-copy]');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function(e) {
+          const text = this.getAttribute('data-copy');
+          navigator.clipboard?.writeText(text).then(() => {
+            this.textContent = '✅ Скопировано!';
+            setTimeout(() => { this.textContent = '📋 Копировать'; }, 1500);
+          }).catch(() => {
+            // fallback
+            const area = document.createElement('textarea');
+            area.value = text;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand('copy');
+            area.remove();
+            this.textContent = '✅ Скопировано!';
+            setTimeout(() => { this.textContent = '📋 Копировать'; }, 1500);
+          });
+        });
+      }
+
+      // запускаем таймер
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        const now2 = Date.now();
+        const diff = Math.max(0, expiresAt - now2);
+        const display = document.getElementById('timerDisplay');
+        if (display) {
+          display.textContent = formatTime(diff);
+        }
+        if (diff <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          statusMsg.innerHTML = `<div class="status">⛔ Ссылка истекла и была удалена.</div>`;
+          // удаляем из localStorage
+          const id = shortLink.split('/').pop();
+          localStorage.removeItem(`beschast_${id}`);
+        }
+      }, 1000);
+    }
+
+    // главная функция создания
+    function createTemporaryLink() {
+      const platform = currentPlatform;
+      const url = linkInput.value.trim();
+
+      if (!url) {
+        statusMsg.innerHTML = `<div class="status" style="color:#ff8a8a;">⚠️ Вставьте ссылку</div>`;
+        return;
+      }
+
+      // базовая валидация URL
+      try {
+        new URL(url);
+      } catch (_) {
+        statusMsg.innerHTML = `<div class="status" style="color:#ff8a8a;">⚠️ Введите корректный URL (http://...)</div>`;
+        return;
+      }
+
+      // сохраняем
+      const { shortLink, expiresAt } = saveLink(platform, url);
+
+      // отображаем
+      displayResult(shortLink, expiresAt, url);
+      currentLink = shortLink;
+
+      // очищаем поле ввода (опционально)
+      // linkInput.value = '';
+    }
+
+    // ---- обработчики событий ----
+
+    // выбор платформы
+    platformBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        platformBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        currentPlatform = this.dataset.platform;
+        // сброс сообщения
+        if (!linkInput.value) {
+          statusMsg.innerHTML = `<div class="status">Выбрано: ${currentPlatform}</div>`;
+        }
+      });
+    });
+
+    // создать
+    createBtn.addEventListener('click', createTemporaryLink);
+
+    // очистить
+    clearBtn.addEventListener('click', function() {
+      linkInput.value = '';
+      statusMsg.innerHTML = `<div class="status">Поле очищено</div>`;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    });
+
+    // Enter в поле ввода
+    linkInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        createBtn.click();
+      }
+    });
+
+    // ---- проверка при загрузке: есть ли активные ссылки в localStorage? (для демо не восстанавливаем, просто показываем инфо) ----
+    // можно вывести количество живых ссылок
+    function countActiveLinks() {
+      let count = 0;
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith('beschast_')) {
+          try {
+            const data = JSON.parse(localStorage.getItem(key));
+            if (data && Date.now() < data.expiresAt) count++;
+          } catch (e) {}
+        }
+      }
+      return count;
+    }
+
+    // стартовое сообщение
+    const active = countActiveLinks();
+    statusMsg.innerHTML = `<div class="status">${active} активных ссылок в хранилище. Создайте новую.</div>`;
+
+    // ---- инициализация активной кнопки ----
+    document.querySelector('.platform-btn.active')?.classList.remove('active');
+    document.querySelector('[data-platform="whatsapp"]')?.classList.add('active');
+    currentPlatform = 'whatsapp';
+
+    console.log('BeschastSite запущен. Ссылки живут 30 мин.');
+  })();
+</script>
+</body>
+</html>
